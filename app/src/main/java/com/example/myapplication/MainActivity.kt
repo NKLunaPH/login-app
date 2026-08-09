@@ -9,6 +9,7 @@ import androidx.compose.material3.Surface
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.Navigations.ComposableCrmMainContainer
 import com.example.myapplication.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,11 +24,9 @@ class MainActivity : ComponentActivity() {
                         composable("login") {
                             LoginScreen(
                                 onLoginClick = { email, password ->
-                                    Toast.makeText(
-                                        this@MainActivity,
-                                        "Logging in $email",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    navController.navigate("main_crm") {
+                                        popUpTo("login") { inclusive = true }
+                                    }
                                 },
                                 onSignUpClick = {
                                     navController.navigate("signup")
@@ -47,6 +46,9 @@ class MainActivity : ComponentActivity() {
                                     navController.popBackStack()
                                 }
                             )
+                        }
+                        composable("main_crm") {
+                            ComposableCrmMainContainer()
                         }
                     }
                 }

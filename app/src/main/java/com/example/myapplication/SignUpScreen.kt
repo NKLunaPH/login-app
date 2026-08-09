@@ -49,7 +49,7 @@ fun SignUpScreen(
         Spacer(modifier = Modifier.height(24.dp))
         
         Button(
-            onClick = { /* Handle Sign Up */ },
+            onClick = { },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Sign Up")
